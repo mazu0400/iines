@@ -266,3 +266,33 @@ footer {
 		grid-template-columns: 1fr;
 	}
 }
+.kuva-painikkeet {
+	grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+
+.kuvapainike {
+	display: block;
+	border-radius: 14px;
+	overflow: hidden;
+	box-shadow: 0 4px 16px rgba(56,128,91,0.12);
+	transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.kuvapainike img {
+	display: block;
+	width: 100%;
+	height: 220px;
+	object-fit: cover;
+}
+
+.kuvapainike:hover,
+.kuvapainike:focus-visible {
+	transform: translateY(-5px);
+	box-shadow: 0 8px 24px rgba(56,128,91,0.20);
+}
+
+@media (max-width: 700px) {
+	.kuvapainike img {
+		height: 180px;
+	}
+}

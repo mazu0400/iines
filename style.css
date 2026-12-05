@@ -412,3 +412,78 @@ footer { background: #edf0ea; color: var(--muted); }
 	.portfolio-grid { grid-template-columns: 1fr; }
 	.yhteystiedot { flex-direction: column; }
 }
+
+/* Kompaktimpi portfolio, jotta kortit pysyvät sivun näkymässä tasapainoisina */
+#portfolio .osio-otsikko {
+	margin-bottom: 1rem;
+}
+
+#portfolio .portfolio-grid {
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 0.85rem;
+	max-width: 900px;
+	margin: 0 auto;
+}
+
+#portfolio .portfolio-item {
+	width: 100%;
+	max-width: 280px;
+	justify-self: center;
+	border-radius: 12px;
+	box-shadow: 0 5px 18px rgba(31, 69, 48, 0.10);
+}
+
+#portfolio .portfolio-item img {
+	width: 100%;
+	height: clamp(120px, 15vh, 150px);
+	object-fit: cover;
+}
+
+#portfolio .portfolio-item div {
+	padding: 0.65rem 0.8rem 0.75rem;
+}
+
+#portfolio .portfolio-item h3 {
+	font-size: 0.95rem;
+	line-height: 1.25;
+}
+
+#portfolio .portfolio-item p {
+	font-size: 0.82rem;
+	line-height: 1.35;
+}
+
+@media (max-width: 900px) {
+	#portfolio .portfolio-grid {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 700px) {
+	#portfolio .portfolio-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		max-width: 560px;
+	}
+
+	#portfolio .portfolio-item img {
+		height: 110px;
+	}
+}
+
+@media (max-width: 420px) {
+	#portfolio .portfolio-grid {
+		grid-template-columns: 1fr;
+		max-width: 280px;
+	}
+
+	#portfolio .portfolio-item {
+		display: grid;
+		grid-template-columns: 110px 1fr;
+		max-width: 280px;
+	}
+
+	#portfolio .portfolio-item img {
+		height: 100%;
+		min-height: 100px;
+	}
+}

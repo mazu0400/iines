@@ -10,54 +10,96 @@
     <header>
         <h1>Iines Timberg</h1>
         <p>Sisustusartesaani</p>
-        <nav>
+        <nav aria-label="Päävalikko">
             <ul>
-                <li><a href="#esittely">Esittely</a></li>
-                <li><a href="#palvelut">Palvelut</a></li>
-                <li><a href="#portfolio">Portfolio</a></li>
-                <li><a href="#yhteys">Yhteystiedot</a></li>
+                <li><a href="#esittely" class="aktiivinen" data-section="esittely">Esittely</a></li>
+                <li><a href="#palvelut" data-section="palvelut">Palvelut</a></li>
+                <li><a href="#portfolio" data-section="portfolio">Portfolio</a></li>
+                <li><a href="#yhteys" data-section="yhteys">Yhteystiedot</a></li>
             </ul>
         </nav>
     </header>
 
     <main>
-        <section id="esittely">
-            <h2>Esittely</h2>
+        <section id="esittely" class="esittely-osio">
+            <div class="osio-otsikko">
+                <p class="eyebrow">Tietoa minusta</p>
+                <h2>Esittely</h2>
+            </div>
             <div class="henkilo-esittely">
-                <span class="profiilikuva-wrapper" style="display:inline-block; position:relative; width:154px; height:154px;">
-                    <svg width="154" height="154" viewBox="0 0 154 154" style="position:absolute;top:0;left:0;z-index:1;" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <circle cx="77" cy="77" r="75" stroke="#38805b" stroke-width="4" fill="none"/>
-                    </svg>
-                    <img class="profiilikuva" src="istockphoto-1495088043-612x612.jpg" alt="Iines Timberg profiilikuva" style="position:absolute;top:7px;left:7px;z-index:2;width:140px;height:140px;background:#fff;border-radius:50%;object-fit:cover;border:none;">
-                </span>
-                <p>Heippa, olen Iines, 23-vuotias.<br><br>
-                    Olen sisustusalan ammattilainen ja minulla on useamman vuoden kokemus asiakaspalvelusta sekä myyntityöstä.<br><br>
-                    Olen rauhallinen ja vastuuntuntoinen ihminen. Tulen hyvin toimeen erilaisten ihmisten kanssa ja olen nopea oppimaan.<br><br>
-                    Olen vastuullinen työntekijä: hoidan annetut työt huolellisesti mutta ripeästi. Aikaisempi kokemukseni on myös hyödyksi tässä työssä.</p>
+                <div class="profiilikuva-wrapper">
+                    <img class="profiilikuva" src="istockphoto-1495088043-612x612.jpg" alt="Iines Timberg profiilikuva">
+                </div>
+                <div class="esittelyteksti">
+                    <p class="tervehdys">Heippa, olen Iines, 23-vuotias.</p>
+                    <p>Olen sisustusalan ammattilainen ja minulla on useamman vuoden kokemus asiakaspalvelusta sekä myyntityöstä.</p>
+                    <p>Olen rauhallinen ja vastuuntuntoinen ihminen. Tulen hyvin toimeen erilaisten ihmisten kanssa ja olen nopea oppimaan.</p>
+                    <p>Olen vastuullinen työntekijä: hoidan annetut työt huolellisesti mutta ripeästi. Aikaisempi kokemukseni on myös hyödyksi tässä työssä.</p>
+                </div>
             </div>
         </section>
 
         <section id="palvelut">
-            <h2>Palvelut</h2>
+            <div class="osio-otsikko">
+                <p class="eyebrow">Mitä teen</p>
+                <h2>Palvelut</h2>
+            </div>
             <div class="palvelut-grid kuva-painikkeet">
-                <a class="kuvapainike" href="#esittely" aria-label="Sisustusalan esittely">
-                    <img src="istockphoto-1495088043-612x612.jpg" alt="Sisustusalan esittely">
+                <a class="kuvapainike" href="#esittely" aria-label="Tietoa Iinesistä">
+                    <img src="istockphoto-1495088043-612x612.jpg" alt="Iines Timberg">
+                    <span>Tietoa minusta</span>
                 </a>
                 <a class="kuvapainike" href="#portfolio" aria-label="Kotien sisustussuunnittelu">
                     <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=600&q=80" alt="Kotien sisustussuunnittelu">
+                    <span>Kotien sisustussuunnittelu</span>
                 </a>
                 <a class="kuvapainike" href="#portfolio" aria-label="Toimitilojen suunnittelu">
                     <img src="https://images.unsplash.com/photo-1460518451285-97b6aa326961?auto=format&fit=crop&w=600&q=80" alt="Toimitilojen suunnittelu">
+                    <span>Toimitilojen suunnittelu</span>
                 </a>
                 <a class="kuvapainike" href="#portfolio" aria-label="Värisuunnittelu">
                     <img src="https://images.unsplash.com/photo-1519710164239-da123dc03ef4?auto=format&fit=crop&w=600&q=80" alt="Värisuunnittelu">
+                    <span>Värisuunnittelu</span>
                 </a>
+            </div>
+        </section>
+
+        <section id="portfolio">
+            <div class="osio-otsikko">
+                <p class="eyebrow">Valikoituja töitä</p>
+                <h2>Portfolio</h2>
+            </div>
+            <div class="portfolio-grid">
+                <article class="portfolio-item">
+                    <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=900&q=85" alt="Moderni olohuone">
+                    <div><h3>Moderni olohuone</h3><p>Kevyt ja rauhallinen kokonaisuus</p></div>
+                </article>
+                <article class="portfolio-item">
+                    <img src="https://images.unsplash.com/photo-1460518451285-97b6aa326961?auto=format&fit=crop&w=900&q=85" alt="Viihtyisä makuuhuone">
+                    <div><h3>Viihtyisä makuuhuone</h3><p>Lämpimät sävyt ja luonnonmateriaalit</p></div>
+                </article>
+                <article class="portfolio-item">
+                    <img src="https://images.unsplash.com/photo-1519710164239-da123dc03ef4?auto=format&fit=crop&w=900&q=85" alt="Tyylikäs keittiö">
+                    <div><h3>Tyylikäs keittiö</h3><p>Toimiva ja ajaton sisustus</p></div>
+                </article>
+            </div>
+        </section>
+
+        <section id="yhteys">
+            <div class="osio-otsikko">
+                <p class="eyebrow">Ota yhteyttä</p>
+                <h2>Yhteystiedot</h2>
+            </div>
+            <div class="yhteystiedot">
+                <p>Iines Timberg</p>
+                <p>Puhelin: <a href="tel:+358401234567">040 123 4567</a></p>
+                <p>Sähköposti: <a href="mailto:iines.timberg@gmail.com">iines.timberg@gmail.com</a></p>
             </div>
         </section>
     </main>
 
     <footer>
-        <p>&copy; 2026 Matias Tolvanen</p>
+        <p>&copy; 2026 Iines Timberg</p>
     </footer>
     <script src="toiminnot.js"></script>
 </body>

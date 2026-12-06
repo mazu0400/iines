@@ -652,3 +652,84 @@ main > section {
 	margin-bottom: 0.65rem;
 	line-height: 1.25;
 }
+
+/* Esittely mahtuu kokonaan kiinteään näkymään */
+header {
+	padding-top: 1.25rem;
+	padding-bottom: 0.75rem;
+}
+
+header h1 {
+	font-size: clamp(2rem, 4.5vh, 3.2rem);
+}
+
+header p {
+	margin: 0.25rem 0 0.5rem;
+}
+
+nav ul {
+	margin-top: 0.75rem;
+}
+
+main {
+	margin: 0.75rem auto;
+	padding: clamp(1rem, 2.5vh, 1.5rem);
+}
+
+.esittely-osio .osio-otsikko {
+	margin-bottom: 0.75rem;
+}
+
+.esittely-osio .osio-otsikko h2 {
+	font-size: clamp(1.65rem, 4vh, 2.4rem);
+}
+
+.henkilo-esittely {
+	gap: clamp(1rem, 3vw, 2.5rem);
+	padding: clamp(0.75rem, 2vh, 1.25rem);
+}
+
+.profiilikuva-wrapper {
+	flex-basis: clamp(130px, 18vh, 170px);
+	width: clamp(130px, 18vh, 170px);
+	height: clamp(130px, 18vh, 170px);
+}
+
+.esittelytekstit {
+	gap: clamp(1rem, 2vw, 2rem);
+}
+
+.esittelyteksti p {
+	margin-bottom: 0.35rem;
+	font-size: clamp(0.78rem, 1.35vh, 0.95rem);
+	line-height: 1.35;
+}
+
+.esittelyteksti .tervehdys {
+	margin-bottom: 0.5rem;
+	font-size: clamp(1rem, 2.1vh, 1.35rem);
+	line-height: 1.2;
+}
+
+footer {
+	padding: 0.75rem 0;
+}
+
+@media (max-width: 900px) {
+	.esittelytekstit {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.esittely-eng {
+		padding-left: 1rem;
+		border-left: 1px solid #d9d4ca;
+		border-top: 0;
+		padding-top: 0;
+	}
+
+	.henkilo-esittely {
+		flex-direction: row;
+		align-items: flex-start;
+		text-align: left;
+	}
+}

@@ -461,42 +461,64 @@ footer { background: #edf0ea; color: var(--muted); }
 
 .galleria-grid {
 	display: grid;
-	grid-template-columns: repeat(2, minmax(0, 8fr));
-	gap: 1rem;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 1.25rem;
+	align-items: start;
 }
 
 
-.galleria-grid figure {
-	margin: 0;
+.galleria-kortti {
+	display: flex;
+	flex-direction: column;
 	overflow: hidden;
+	border: 1px solid #dfe4dc;
 	border-radius: 14px;
-	background: #eceae4;
+	background: #fff;
 	box-shadow: 0 5px 18px rgba(31, 69, 48, 0.10);
 }
 
-.galleria-grid figure img,
-.galleria-grid figure video {
+.galleria-kortti figure {
+	width: 100%;
+	margin: 0;
+	aspect-ratio: 4 / 3;
+	overflow: hidden;
+	background: #eceae4;
+}
+
+.galleria-kortti figure img,
+.galleria-kortti figure video {
 	display: block;
 	width: 100%;
-	height: 280px;
-	object-fit: cover;
+	height: 100%;
+	object-fit: contain;
 }
 
-.galleria-grid figure video {
-	background: #182019;
+.galleria-kuvaus {
+	padding: 0.8rem 1rem 1rem;
 }
 
-@media (max-width: 700px) {
-	.galleria-main {
-		margin: 0.75rem;
+.galleria-kuvaus h2 {
+	margin: 0 0 0.35rem;
+	color: var(--forest-dark);
+	font-size: 1.05rem;
+}
+
+.galleria-kuvaus p {
+	margin: 0;
+	color: var(--muted);
+	font-size: 0.9rem;
+	line-height: 1.45;
+}
+
+@media (max-width: 900px) {
+	.galleria-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
+}
 
+@media (max-width: 600px) {
 	.galleria-grid {
 		grid-template-columns: 1fr;
-	}
-
-	.galleria-grid img {
-		height: 220px;
 	}
 }
 

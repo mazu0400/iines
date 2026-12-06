@@ -173,8 +173,7 @@ header {
 main {
 	flex: 1 1 auto;
 	min-height: 0;
-	overflow-y: auto;
-	overflow-x: hidden;
+	overflow: hidden;
 	margin: 1.5rem auto;
 }
 
@@ -628,4 +627,28 @@ footer { background: #edf0ea; color: var(--muted); }
 		border-left: 0;
 		border-top: 1px solid #d9d4ca;
 	}
+}
+
+/* Kiinteä etusivu ilman sisäistä vieritystä */
+main > section {
+	overflow: hidden;
+}
+
+.esittely-osio {
+	display: flex;
+	flex-direction: column;
+}
+
+.henkilo-esittely {
+	min-height: 0;
+}
+
+.esittelyteksti p {
+	margin-bottom: 0.5rem;
+	line-height: 1.45;
+}
+
+.esittelyteksti .tervehdys {
+	margin-bottom: 0.65rem;
+	line-height: 1.25;
 }

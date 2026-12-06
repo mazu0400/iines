@@ -502,7 +502,18 @@ footer { background: #edf0ea; color: var(--muted); }
 
 /* Kompaktimpi portfolio, jotta kortit pysyvät sivun näkymässä tasapainoisina */
 #portfolio .osio-otsikko {
-	margin-bottom: 1rem;
+	margin-bottom: 0.35rem;
+	text-align: left;
+}
+
+#portfolio .osio-otsikko .eyebrow {
+	margin-bottom: 0.05rem;
+	font-size: 0.65rem;
+}
+
+#portfolio .osio-otsikko h2 {
+	font-size: clamp(1.35rem, 3vh, 1.85rem);
+	line-height: 1;
 }
 
 #portfolio .portfolio-grid {

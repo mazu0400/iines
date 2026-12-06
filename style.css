@@ -510,6 +510,26 @@ footer { background: #edf0ea; color: var(--muted); }
 	line-height: 1.45;
 }
 
+.galleria-kortti--ryhma {
+	grid-column: span 2;
+}
+
+.galleria-medianakyma {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 0.5rem;
+	padding: 0.5rem;
+	background: #eceae4;
+}
+
+.galleria-medianakyma figure {
+	aspect-ratio: 4 / 3;
+}
+
+.galleria-medianakyma figure:last-child {
+	grid-column: span 2;
+}
+
 @media (max-width: 900px) {
 	.galleria-grid {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -517,8 +537,16 @@ footer { background: #edf0ea; color: var(--muted); }
 }
 
 @media (max-width: 600px) {
-	.galleria-grid {
+	.galleria-kortti--ryhma {
+		grid-column: span 1;
+	}
+
+	.galleria-medianakyma {
 		grid-template-columns: 1fr;
+	}
+
+	.galleria-medianakyma figure:last-child {
+		grid-column: span 1;
 	}
 }
 

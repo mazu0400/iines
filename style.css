@@ -559,7 +559,6 @@ footer { background: #edf0ea; color: var(--muted); }
 @media (max-width: 420px) {
 	#portfolio .portfolio-grid {
 		grid-template-columns: 1fr;
-		max-width: 280px;
 	}
 
 	#portfolio .portfolio-item {
@@ -571,5 +570,30 @@ footer { background: #edf0ea; color: var(--muted); }
 	#portfolio .portfolio-item img {
 		height: 100%;
 		min-height: 100px;
+	}
+}
+
+/* Neljä portfolion pääkategoriaa */
+#portfolio .portfolio-grid {
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	max-width: 1120px;
+	gap: 1rem;
+}
+
+@media (max-width: 900px) {
+	#portfolio .portfolio-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 420px) {
+	#portfolio .portfolio-grid {
+		grid-template-columns: 1fr;
+	}
+
+	#portfolio .portfolio-item {
+		display: grid;
+		grid-template-columns: 110px 1fr;
+		max-width: 280px;
 	}
 }

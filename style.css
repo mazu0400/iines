@@ -237,7 +237,8 @@ section {
 }
 h2 {
 	color: #336140;
-	margin-top: 0;
+	margin-top: 20px;
+	margin-bottom: 20px;
 }
 ul {
 	padding-left: 1.2rem;
@@ -360,13 +361,13 @@ nav a:hover, nav a:focus-visible { background: #fff; color: var(--forest-dark); 
 main { max-width: 1180px; background: var(--paper); border-radius: 22px; }
 section { margin-bottom: 0; }
 .osio-otsikko { margin-bottom: 1.5rem; }
-.osio-otsikko h2 { margin: 0; font-size: clamp(2rem, 5vw, 3.1rem); line-height: 1.1; color: var(--forest-dark); }
+.osio-otsikko h2 { font-size: clamp(2rem, 5vw, 3.1rem); line-height: 1.1; color: var(--forest-dark); }
 .eyebrow { margin: 0 0 .3rem; color: #9a7258; font-size: .78rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
 
 .henkilo-esittely {
 	align-items: flex-start;
 	gap: clamp(1.5rem, 4vw, 3.5rem);
-	padding: clamp(1.25rem, 3vw, 2.5rem);
+	
 	border: 1px solid #ebe5da;
 	border-radius: 18px;
 	background: linear-gradient(145deg, #fff, var(--cream));
@@ -942,8 +943,8 @@ main {
 }
 
 .henkilo-esittely {
-	gap: clamp(1rem, 3vw, 2.5rem);
-	padding: clamp(0.75rem, 2vh, 1.25rem);
+	padding: clamp(2rem, 3vh, 1.75rem);
+	
 }
 
 .profiilikuva-wrapper {

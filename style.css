@@ -1066,39 +1066,32 @@ footer {
 	align-items: stretch;
 }
 
-.galleria-kortti {
+.galleria-kortti,
+.galleria-kortti--ryhma {
 	display: grid;
+	grid-column: span 1;
 	grid-template-rows: 260px 112px;
 	width: 100%;
 	height: 372px;
 	min-height: 372px;
+	max-height: 372px;
 }
 
-.galleria-kortti--ryhma {
-	grid-column: span 1;
-}
-
+.galleria-kortti > figure,
 .galleria-medianakyma,
 .galleria-medianakyma.karuselli {
-	height: 260px;
-}
-
-.galleria-kortti > figure {
 	width: 100%;
 	height: 260px;
+	max-height: 260px;
 }
 
 .galleria-kuvaus {
 	display: block;
+	width: 100%;
 	height: 112px;
 	min-height: 112px;
-	padding: 0.75rem 0.85rem;
+	max-height: 112px;
 	overflow: hidden;
-}
-
-.galleria-medianakyma figure:last-child:nth-child(odd) {
-	grid-column: span 2;
-	width: 100%;
 }
 
 @media (max-width: 900px) {
@@ -1110,9 +1103,5 @@ footer {
 @media (max-width: 600px) {
 	.galleria-grid {
 		grid-template-columns: 1fr;
-	}
-
-	.galleria-kortti--ryhma {
-		grid-column: span 1;
 	}
 }

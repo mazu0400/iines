@@ -1141,7 +1141,8 @@ footer {
 	display: flex;
 }
 
-.kuvamodaali-kuva {
+.kuvamodaali-kuva,
+.kuvamodaali-video {
 	max-width: min(92vw, 1400px);
 	max-height: 88vh;
 	width: auto;

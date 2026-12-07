@@ -73,32 +73,41 @@ document.addEventListener('DOMContentLoaded', () => {
 	});
 
 	document.body.insertAdjacentHTML('beforeend', `
-		<div class="kuvamodaali" aria-hidden="true" role="dialog" aria-label="Suurempi kuva">
-			<button type="button" class="kuvamodaali-sulje" aria-label="Sulje suuri kuva">&times;</button>
-			<button type="button" class="kuvamodaali-vasen" aria-label="Edellinen kuva">&#8249;</button>
+		<div class="kuvamodaali" aria-hidden="true" role="dialog" aria-label="Suurempi media">
+			<button type="button" class="kuvamodaali-sulje" aria-label="Sulje suuri media">&times;</button>
+			<button type="button" class="kuvamodaali-vasen" aria-label="Edellinen media">&#8249;</button>
 			<img class="kuvamodaali-kuva" src="" alt="">
-			<button type="button" class="kuvamodaali-oikea" aria-label="Seuraava kuva">&#8250;</button>
+			<video class="kuvamodaali-video" controls preload="metadata"></video>
+			<button type="button" class="kuvamodaali-oikea" aria-label="Seuraava media">&#8250;</button>
 			<span class="kuvamodaali-laskuri" aria-live="polite"></span>
 		</div>
 	`);
 
 	const kuvamodaali = document.querySelector('.kuvamodaali');
 	const kuvamodaaliKuva = kuvamodaali.querySelector('.kuvamodaali-kuva');
-	const suljeModaali = kuvamodaali.querySelector('.kuvamodaali-sulje');
-	const vasenModaali = kuvamodaali.querySelector('.kuvamodaali-vasen');
-	const oikeaModaali = kuvamodaali.querySelector('.kuvamodaali-oikea');
-	const laskuriModaali = kuvamodaali.querySelector('.kuvamodaali-laskuri');
-	let modaaliKuvat = [];
+	const kuvamodaaliVideo = kuvamodaali.querySelector('.kuvamodaali-video');
+	let modaaliMedia = [];
 	let modaaliIndex = 0;
 
-	function showModaaliKuva(index) {
-		if (modaaliKuvat.length === 0) return;
-		modaaliIndex = (index + modaaliKuvat.length) % modaaliKuvat.length;
-		const kuva = modaaliKuvat[modaaliIndex];
-		kuvamodaaliKuva.src = kuva.currentSrc || kuva.src;
-		kuvamodaaliKuva.alt = kuva.alt;
-		laskuriModaali.textContent = `${modaaliIndex + 1} / ${modaaliKuvat.length}`;
-		const hasMultiple = modaaliKuvat.length > 1;
+	function showModaaliMedia(index) {
+		if (modaaliMedia.length === 0) return;
+		modaaliIndex = (index + modaaliMedia.length) % modaaliMedia.length;
+		const media = modaaliMedia[modaaliIndex];
+		kuvamodaaliKuva.hidden = media.type !== 'image';
+		kuvamodaaliVideo.hidden = media.type !== 'video';
+		kuvamodaaliVideo.pause();
+
+		if (media.type === 'image') {
+			kuvamodaaliKuva.src = media.element.currentSrc || media.element.src;
+			kuvamodaaliKuva.alt = media.element.alt;
+		} else {
+			const source = media.element.querySelector('source');
+			kuvamodaaliVideo.src = source ? source.src : media.element.src;
+			kuvamodaaliVideo.load();
+		}
+
+		laskuriModaali.textContent = `${modaaliIndex + 1} / ${modaaliMedia.length}`;
+		const hasMultiple = modaaliMedia.length > 1;
 		vasenModaali.hidden = !hasMultiple;
 		oikeaModaali.hidden = !hasMultiple;
 		laskuriModaali.hidden = !hasMultiple;
@@ -108,35 +117,48 @@ document.addEventListener('DOMContentLoaded', () => {
 		kuvamodaali.classList.remove('kuvamodaali--avoin');
 		kuvamodaali.setAttribute('aria-hidden', 'true');
 		kuvamodaaliKuva.removeAttribute('src');
+		kuvamodaaliVideo.pause();
+		kuvamodaaliVideo.removeAttribute('src');
 	}
 
-	document.querySelectorAll('.galleria-kortti img').forEach(kuva => {
-		kuva.className = `${kuva.className} galleria-kuva-klikkaus`.trim();
-		kuva.setAttribute('role', 'button');
-		kuva.setAttribute('tabindex', '0');
+	document.querySelectorAll('.galleria-kortti img, .galleria-kortti video').forEach(media => {
+		if (media.tagName === 'VIDEO') {
+			media.setAttribute('tabindex', '0');
+		}
 
-		function openKuvamodaali() {
-			const kortti = kuva.closest('.galleria-kortti');
-			modaaliKuvat = Array.from(kortti.querySelectorAll('.galleria-medianakyma img, .galleria-kortti > figure img'));
-			if (modaaliKuvat.length === 0) modaaliKuvat = [kuva];
-			const selectedIndex = modaaliKuvat.indexOf(kuva);
-			showModaaliKuva(selectedIndex >= 0 ? selectedIndex : 0);
+		function openMediaModaali() {
+			const kortti = media.closest('.galleria-kortti');
+			const figureItems = Array.from(kortti.querySelectorAll('.galleria-medianakyma > figure, .galleria-kortti > figure'));
+			modaaliMedia = figureItems.map(figure => {
+				const image = figure.querySelector('img');
+				const video = figure.querySelector('video');
+				return image ? { type: 'image', element: image } : video ? { type: 'video', element: video } : null;
+			}).filter(Boolean);
+
+			if (modaaliMedia.length === 0) return;
+			let selectedIndex = 0;
+			if (media.tagName === 'IMG') {
+				selectedIndex = modaaliMedia.findIndex(item => item.type === 'image' && item.element === media);
+			} else {
+				selectedIndex = modaaliMedia.findIndex(item => item.type === 'video' && item.element === media);
+			}
+			showModaaliMedia(selectedIndex >= 0 ? selectedIndex : 0);
 			kuvamodaali.classList.add('kuvamodaali--avoin');
 			kuvamodaali.setAttribute('aria-hidden', 'false');
 			suljeModaali.focus();
 		}
 
-		kuva.addEventListener('click', openKuvamodaali);
-		kuva.addEventListener('keydown', event => {
+		media.addEventListener('click', openMediaModaali);
+		media.addEventListener('keydown', event => {
 			if (event.key === 'Enter' || event.key === ' ') {
 				event.preventDefault();
-				openKuvamodaali();
+				openMediaModaali();
 			}
 		});
 	});
 
-	vasenModaali.addEventListener('click', () => showModaaliKuva(modaaliIndex - 1));
-	oikeaModaali.addEventListener('click', () => showModaaliKuva(modaaliIndex + 1));
+	vasenModaali.addEventListener('click', () => showModaaliMedia(modaaliIndex - 1));
+	oikeaModaali.addEventListener('click', () => showModaaliMedia(modaaliIndex + 1));
 	suljeModaali.addEventListener('click', closeKuvamodaali);
 	kuvamodaali.addEventListener('click', event => {
 		if (event.target === kuvamodaali) closeKuvamodaali();
@@ -144,7 +166,7 @@ document.addEventListener('DOMContentLoaded', () => {
 	document.addEventListener('keydown', event => {
 		if (!kuvamodaali.classList.contains('kuvamodaali--avoin')) return;
 		if (event.key === 'Escape') closeKuvamodaali();
-		if (event.key === 'ArrowLeft') showModaaliKuva(modaaliIndex - 1);
-		if (event.key === 'ArrowRight') showModaaliKuva(modaaliIndex + 1);
+		if (event.key === 'ArrowLeft') showModaaliMedia(modaaliIndex - 1);
+		if (event.key === 'ArrowRight') showModaaliMedia(modaaliIndex + 1);
 	});
 });

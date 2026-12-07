@@ -86,6 +86,10 @@ document.addEventListener('DOMContentLoaded', () => {
 	const kuvamodaali = document.querySelector('.kuvamodaali');
 	const kuvamodaaliKuva = kuvamodaali.querySelector('.kuvamodaali-kuva');
 	const kuvamodaaliVideo = kuvamodaali.querySelector('.kuvamodaali-video');
+	const suljeModaali = kuvamodaali.querySelector('.kuvamodaali-sulje');
+	const vasenModaali = kuvamodaali.querySelector('.kuvamodaali-vasen');
+	const oikeaModaali = kuvamodaali.querySelector('.kuvamodaali-oikea');
+	const laskuriModaali = kuvamodaali.querySelector('.kuvamodaali-laskuri');
 	let modaaliMedia = [];
 	let modaaliIndex = 0;
 

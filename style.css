@@ -1168,6 +1168,41 @@ footer {
 	cursor: pointer;
 }
 
+.kuvamodaali-vasen,
+.kuvamodaali-oikea {
+	position: absolute;
+	top: 50%;
+	z-index: 3;
+	width: 52px;
+	height: 52px;
+	margin: 0;
+	padding: 0;
+	border: 1px solid rgba(255,255,255,0.7);
+	border-radius: 50%;
+	background: rgba(31,69,48,0.88);
+	color: #fff;
+	font-size: 2.5rem;
+	line-height: 1;
+	transform: translateY(-50%);
+	cursor: pointer;
+}
+
+.kuvamodaali-vasen { left: 1.25rem; }
+.kuvamodaali-oikea { right: 1.25rem; }
+
+.kuvamodaali-laskuri {
+	position: absolute;
+	left: 50%;
+	bottom: 1.25rem;
+	z-index: 3;
+	padding: 0.25rem 0.65rem;
+	border-radius: 999px;
+	background: rgba(31,69,48,0.88);
+	color: #fff;
+	font-size: 0.85rem;
+	transform: translateX(-50%);
+}
+
 @media (max-width: 600px) {
 	.kuvamodaali {
 		padding: 1rem;
@@ -1177,4 +1212,14 @@ footer {
 		top: 0.5rem;
 		right: 0.5rem;
 	}
+
+	.kuvamodaali-vasen,
+	.kuvamodaali-oikea {
+		width: 42px;
+		height: 42px;
+		font-size: 2rem;
+	}
+
+	.kuvamodaali-vasen { left: 0.5rem; }
+	.kuvamodaali-oikea { right: 0.5rem; }
 }

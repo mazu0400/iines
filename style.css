@@ -973,45 +973,27 @@ footer {
 }
 
 #portfolio .osio-otsikko {
-	margin-bottom: 0.65rem;
+	margin-bottom: 0.5rem;
 }
 
 #portfolio .portfolio-grid {
-	gap: 0.65rem;
+	margin: 0 auto;
+	gap: 0.75rem;
 }
 
 #portfolio .portfolio-item {
-	overflow: visible;
-	border: 1px solid #dfe4dc;
-	background: #fff;
-}
-
-#portfolio .portfolio-item img {
-	height: clamp(80px, 11vh, 110px);
-	border-radius: 11px 11px 0 0;
+	margin: 0;
 }
 
 #portfolio .portfolio-item div {
-	padding: 0.45rem 0.55rem 0.55rem;
-}
-
-#portfolio .portfolio-item h3 {
-	margin: 0;
-	font-size: clamp(0.78rem, 1.3vh, 0.92rem);
+	padding: 0.55rem 0.65rem 0.65rem;
 }
 
 #portfolio .portfolio-item p {
-	margin: 0.15rem 0 0;
-	font-size: clamp(0.68rem, 1.1vh, 0.78rem);
+	margin-top: 0.15rem;
 	line-height: 1.25;
 }
 
-@media (max-height: 800px) {
-	#portfolio .portfolio-item img {
-		height: 78px;
-	}
-
-	#portfolio .portfolio-item div {
-		padding: 0.35rem 0.5rem 0.45rem;
-	}
+#portfolio + #yhteys {
+	margin-top: 0;
 }

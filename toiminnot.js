@@ -35,7 +35,9 @@ document.addEventListener('DOMContentLoaded', () => {
 		});
 	});
 
-	showSection('esittely');
+	if (document.getElementById('esittely') && links.length > 0) {
+		showSection('esittely');
+	}
 
 	document.querySelectorAll('.galleria-medianakyma').forEach(mediaGroup => {
 		const items = Array.from(mediaGroup.querySelectorAll(':scope > figure'));

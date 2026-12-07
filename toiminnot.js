@@ -71,4 +71,51 @@ document.addEventListener('DOMContentLoaded', () => {
 			});
 		});
 	});
+
+	document.body.insertAdjacentHTML('beforeend', `
+		<div class="kuvamodaali" aria-hidden="true" role="dialog" aria-label="Suurempi kuva">
+			<button type="button" class="kuvamodaali-sulje" aria-label="Sulje suuri kuva">&times;</button>
+			<img class="kuvamodaali-kuva" src="" alt="">
+		</div>
+	`);
+
+	const kuvamodaali = document.querySelector('.kuvamodaali');
+	const kuvamodaaliKuva = kuvamodaali.querySelector('.kuvamodaali-kuva');
+	const suljeModaali = kuvamodaali.querySelector('.kuvamodaali-sulje');
+
+	function closeKuvamodaali() {
+		kuvamodaali.classList.remove('kuvamodaali--avoin');
+		kuvamodaali.setAttribute('aria-hidden', 'true');
+		kuvamodaaliKuva.removeAttribute('src');
+	}
+
+	document.querySelectorAll('.galleria-kortti img').forEach(kuva => {
+		kuva.className = `${kuva.className} galleria-kuva-klikkaus`.trim();
+		kuva.setAttribute('role', 'button');
+		kuva.setAttribute('tabindex', '0');
+
+		function openKuvamodaali() {
+			kuvamodaaliKuva.src = kuva.currentSrc || kuva.src;
+			kuvamodaaliKuva.alt = kuva.alt;
+			kuvamodaali.classList.add('kuvamodaali--avoin');
+			kuvamodaali.setAttribute('aria-hidden', 'false');
+			suljeModaali.focus();
+		}
+
+		kuva.addEventListener('click', openKuvamodaali);
+		kuva.addEventListener('keydown', event => {
+			if (event.key === 'Enter' || event.key === ' ') {
+				event.preventDefault();
+				openKuvamodaali();
+			}
+		});
+	});
+
+	suljeModaali.addEventListener('click', closeKuvamodaali);
+	kuvamodaali.addEventListener('click', event => {
+		if (event.target === kuvamodaali) closeKuvamodaali();
+	});
+	document.addEventListener('keydown', event => {
+		if (event.key === 'Escape') closeKuvamodaali();
+	});
 });

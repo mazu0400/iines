@@ -997,3 +997,65 @@ footer {
 #portfolio + #yhteys {
 	margin-top: 0;
 }
+
+/* Tiivis portfolio pääsivulla */
+#portfolio {
+	padding: 0;
+}
+
+#portfolio .osio-otsikko {
+	margin-bottom: 0.25rem;
+}
+
+#portfolio .portfolio-grid {
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 0.75rem;
+	max-width: 1120px;
+	margin: 0 auto;
+	align-items: stretch;
+}
+
+#portfolio .portfolio-item {
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+	max-width: none;
+	height: 100%;
+	margin: 0;
+}
+
+#portfolio .portfolio-item img {
+	display: block;
+	width: 100%;
+	height: clamp(95px, 13vh, 125px);
+	object-fit: cover;
+}
+
+#portfolio .portfolio-item div {
+	flex: 1;
+	padding: 0.5rem 0.65rem 0.55rem;
+}
+
+#portfolio .portfolio-item h3 {
+	margin: 0;
+	font-size: 0.9rem;
+	line-height: 1.15;
+}
+
+#portfolio .portfolio-item p {
+	margin: 0.1rem 0 0;
+	font-size: 0.78rem;
+	line-height: 1.2;
+}
+
+@media (max-width: 900px) {
+	#portfolio .portfolio-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 600px) {
+	#portfolio .portfolio-grid {
+		grid-template-columns: 1fr;
+	}
+}

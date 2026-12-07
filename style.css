@@ -902,12 +902,14 @@ main > section {
 }
 
 .esittelyteksti p {
-	margin-bottom: 0.5rem;
-	line-height: 1.45;
+	margin-bottom: 0.35rem;
+	font-size: clamp(0.86rem, 1.55vh, 1.05rem);
+	line-height: 1.42;
 }
 
 .esittelyteksti .tervehdys {
-	margin-bottom: 0.65rem;
+	margin-bottom: 0.5rem;
+	font-size: clamp(1.1rem, 2.35vh, 1.45rem);
 	line-height: 1.25;
 }
 
@@ -948,9 +950,9 @@ main {
 }
 
 .profiilikuva-wrapper {
-	flex-basis: clamp(130px, 18vh, 170px);
-	width: clamp(130px, 18vh, 170px);
-	height: clamp(130px, 18vh, 170px);
+	flex-basis: clamp(150px, 20vh, 190px);
+	width: clamp(150px, 20vh, 190px);
+	height: clamp(150px, 20vh, 190px);
 }
 
 .esittelytekstit {
@@ -959,14 +961,14 @@ main {
 
 .esittelyteksti p {
 	margin-bottom: 0.35rem;
-	font-size: clamp(0.78rem, 1.35vh, 0.95rem);
-	line-height: 1.35;
+	font-size: clamp(0.86rem, 1.55vh, 1.05rem);
+	line-height: 1.42;
 }
 
 .esittelyteksti .tervehdys {
 	margin-bottom: 0.5rem;
-	font-size: clamp(1rem, 2.1vh, 1.35rem);
-	line-height: 1.2;
+	font-size: clamp(1.1rem, 2.35vh, 1.45rem);
+	line-height: 1.25;
 }
 
 footer {

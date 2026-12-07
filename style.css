@@ -473,6 +473,8 @@ footer { background: #edf0ea; color: var(--muted); }
 	background: #fff;
 	overflow: hidden;
 	box-shadow: 0 5px 18px rgba(31, 69, 48, 0.10);
+	width: 100%;
+	min-height: 320px;
 }
 
 .galleria-kortti figure {
@@ -527,6 +529,66 @@ footer { background: #edf0ea; color: var(--muted); }
 	grid-column: span 2;
 	width: min(70%, 620px);
 	justify-self: center;
+}
+
+.galleria-medianakyma.karuselli {
+	position: relative;
+	display: block;
+	aspect-ratio: 16 / 10;
+	overflow: hidden;
+}
+
+.galleria-medianakyma.karuselli > figure {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	aspect-ratio: auto;
+}
+
+.galleria-medianakyma.karuselli > figure[hidden] {
+	display: none;
+}
+
+.galleria-medianakyma.karuselli > figure img,
+.galleria-medianakyma.karuselli > figure video {
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+}
+
+.karuselli-nappi {
+	position: absolute;
+	top: 50%;
+	z-index: 5;
+	width: 42px;
+	height: 42px;
+	margin: 0;
+	padding: 0;
+	border: 1px solid rgba(255,255,255,0.7);
+	border-radius: 50%;
+	background: rgba(31,69,48,0.82);
+	color: #fff;
+	font-size: 2rem;
+	line-height: 1;
+	transform: translateY(-50%);
+}
+
+.karuselli-vasen { left: 0.65rem; }
+.karuselli-oikea { right: 0.65rem; }
+
+.karuselli-laskuri {
+	position: absolute;
+	left: 50%;
+	bottom: 0.65rem;
+	z-index: 5;
+	padding: 0.2rem 0.55rem;
+	border-radius: 999px;
+	background: rgba(31,69,48,0.82);
+	color: #fff;
+	font-size: 0.78rem;
+	transform: translateX(-50%);
 }
 
 @media (max-width: 900px) {
